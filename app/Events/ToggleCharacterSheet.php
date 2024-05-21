@@ -32,6 +32,6 @@ class ToggleCharacterSheet implements ShouldBroadcast
      */
     public function broadcastOn(): Channel
     {
-        return new PrivateChannel('player.' . $this->player->id);
+        return new Channel('App.Models.Player.' . $this->player->id);
     }
 }
