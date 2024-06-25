@@ -13,7 +13,7 @@ class UserCreateRequest extends FormRequest
      */
     public function authorize(): bool
     {
-        return false;
+        return true;
     }
 
     /**
@@ -26,12 +26,10 @@ class UserCreateRequest extends FormRequest
         return [
             [
                 'name' => 'string|required|max:255',
-                'game_id' => 'integer|exists:games,id',
-                'character_id' => 'integer|exists:characters,id', // 'character_id' => 'integer|exists:characters,id
+                'game_id' => 'nullable|integer|exists:games,id', // 'character_id' => 'integer|exists:characters,id
                 'discord_id' => 'required|integer',
                 'discord_name' => 'required|string|max:255',
-                'token' => 'required|string|max:255',
-                'is_admin' => 'required|boolean',
+                'is_admin' => 'nullable|boolean',
             ]
         ];
     }
